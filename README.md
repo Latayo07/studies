@@ -1,5 +1,5 @@
 # Учебные программы по Python
-Обучение с нуля: недели 1–2 — основы, коллекции, функции, Git.
+Обучение с нуля. Недели 1–2: основы, коллекции, функции, модули, Git.
 
 ## Запуск
 python имя_файла.py
@@ -10,5 +10,6 @@ python -m venv .venv
 pip install -r requirements.txt
 
 ## Состав
-helpers.py — модуль функций (is_prime, stats, top_word)
-day01–day13 — упражнения по дням
+helpers.py — библиотека функций (is_prime, stats, top_word, задачи ToDo)
+todo.py — мини-проект: список дел с меню
+day01–day13, прочие — упражнения по дням
