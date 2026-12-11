@@ -1,3 +1,5 @@
+import json
+
 def is_prime(n):
     for d in range(2, n):
         if n % d == 0:
@@ -62,3 +64,21 @@ def show_tasks(tasks):
 
 def stats_line(tasks):
     return f"Выполнено: {len([t for t in tasks if t["done"]])} из {len(tasks)} задач."
+
+def save_tasks(tasks, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(tasks, f, ensure_ascii=False, indent=2)
+
+def load_tasks(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)   # ВЕРНУТЬ, а не положить в локальную переменную
+    except FileNotFoundError:
+        return []                 # первый запуск: памяти нет, список пуст
+
+def read_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Это не число")
