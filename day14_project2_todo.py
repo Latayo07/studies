@@ -2,7 +2,7 @@ import helpers
 
 PATH = "tasks.json"
 tasks = helpers.load_tasks(PATH)                          # старт: память из файла
-next_id = max([t["id"] for t in tasks], default=0) + 1    # ловушка id!
+next_id = max([t.id for t in tasks], default=0) + 1   # было t["id"]
 
 while True:
     menu = input("1) добавить 2) показать все 3) отметить выполненной 4) удалить 5) выход:  ")
