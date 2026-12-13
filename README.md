@@ -11,5 +11,6 @@ pip install -r requirements.txt
 
 ## Состав
 helpers.py — библиотека функций (is_prime, stats, top_word, задачи ToDo)
-todo.py — мини-проект: список дел с меню
+day14_project2_todo.py — мини-проект: список дел с меню
 day01–day13, прочие — упражнения по дням
+day17_project3_library.pt - мини-проект: библиотека
