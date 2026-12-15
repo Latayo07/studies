@@ -1,13 +1,14 @@
 import books
 import helpers
+import net_books
 
 PATH = "books.json"
 book = books.load_books(PATH)
 next_id = max([t.id for t in book], default=0) + 1
 
 while True:
-    menu = input("1) добавить 2) показать все 3) отметить прочитанной 4) удалить 5) поиск по автору 6) выход:  ")
-    if menu not in ("1", "2", "3", "4", "5", "6"):
+    menu = input("1) добавить 2) показать все 3) отметить прочитанной 4) удалить 5) поиск по автору 6) выход 7) добавить книгу из интернета: ")
+    if menu not in ("1", "2", "3", "4", "5", "6", "7"):
         print("Повтори попытку ввода!")
         continue
 
@@ -48,4 +49,19 @@ while True:
         else:
             for b in found:
                 print(b.line())
-         
+
+    elif menu == "7":
+        found = net_books.search_online(input("Запрос к Open Library: "))
+        if len(found) == 0:
+            print("Ничего не найдено")
+        else:
+            for i, doc in enumerate(found, start=1):
+                print(f"{i}. {doc['title']} — {', '.join(doc.get('author_name', []))}")
+            choice = helpers.read_int("Номер книги для добавления: ")
+            if 1 <= choice <= len(found):
+                obj = net_books.book_from_doc(found[choice - 1], next_id)
+                book.append(obj)
+                next_id += 1
+                print("Добавлено:", obj.line())
+            else:
+                print("Нет такого номера")
