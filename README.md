@@ -15,3 +15,8 @@ day14_project2_todo.py — мини-проект: список дел с мен�
 day01–day13, прочие — упражнения по дням
 day17_project3_library.py - мини-проект: библиотека
 net_books.py - добавление книг из интернета
+
+## Бот
+команды: /start /help
+работает только с VPN
+токен в config.py под .gitignore
